@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'koneksi.php';
+require '../Akmal/koneksi.php';
 
 // Halaman edit hanya boleh diakses admin.
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
