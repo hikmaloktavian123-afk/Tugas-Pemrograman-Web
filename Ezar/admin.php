@@ -56,7 +56,7 @@ $query = mysqli_query($conn, "
 <br><br>
 
 <table border="1" cellpadding="8" cellspacing="0">
-    <tr>
+    <thead>
         <th>No</th>
         <th>Nama</th>
         <th>NIM</th>
@@ -65,13 +65,13 @@ $query = mysqli_query($conn, "
         <th>Alamat</th>
         <th>Kelas</th>
         <th>Aksi</th>
-    </tr>
+    </thead>
 
     <?php
     $no = 1;
     while ($data = mysqli_fetch_assoc($query)) {
     ?>
-    <tr>
+    <tbody>
         <td><?php echo $no++; ?></td>
         <td><?php echo htmlspecialchars($data['nama']); ?></td>
         <td><?php echo htmlspecialchars($data['nim']); ?></td>
@@ -89,7 +89,7 @@ $query = mysqli_query($conn, "
                 <button type="submit" name="hapus">Hapus</button>
             </form>
         </td>
-    </tr>
+    </tbody>
     <?php } ?>
 </table>
 
