@@ -4,7 +4,7 @@ require '../Akmal/koneksi.php';
 
 // Hanya user yang sudah login yang boleh membuka halaman ini.
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'user') {
-    header("Location: login.php");
+    header("Location: ../Ezar/login.php");
     exit;
 }
 
@@ -12,7 +12,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'user') {
 if (isset($_POST['logout'])) {
     $_SESSION = [];
     session_destroy();
-    header("Location: login.php");
+    header("Location: ../Ezar/login.php");
     exit;
 }
 

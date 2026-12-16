@@ -7,7 +7,7 @@ if (isset($_SESSION['role'])) {
         header("Location: admin.php");
         exit;
     } elseif ($_SESSION['role'] == 'user') {
-        header("Location: dashboard.php");
+        header("Location: ../Fahim/dashboard.php");
         exit;
     }
 }
@@ -44,7 +44,7 @@ if (isset($_POST['login'])) {
         $_SESSION['role'] = 'user';
         $_SESSION['nim'] = $user['nim'];
 
-        header("Location: dashboard.php");
+        header("Location: ../Fahim/dashboard.php");
         exit;
     }
 

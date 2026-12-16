@@ -1,6 +1,7 @@
 
 <?php
-$conn = mysqli_connect("localhost", "root", "", "mahasiswa");
+session_start();
+require '../Akmal/koneksi.php';
 
 // Simpan data
 if (isset($_POST['simpan'])) {
@@ -16,7 +17,7 @@ if (isset($_POST['simpan'])) {
         VALUES
         ('$nama', '$nim', '$id_prodi', '$gender', '$alamat', '$kelas')");
 
-    header("Location: index.php");
+    header("Location: ../Ezar/admin.php");
     exit;
 }
 

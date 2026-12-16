@@ -52,7 +52,7 @@ $query = mysqli_query($conn, "
 </form>
 
 <br><br>
-<a href="input.php">Tambah Data</a>
+<a href="../Hikmal/input.php">Tambah Data</a>
 <br><br>
 
 <table border="1" cellpadding="8" cellspacing="0">
@@ -80,7 +80,7 @@ $query = mysqli_query($conn, "
         <td><?php echo htmlspecialchars($data['alamat'] ?? ''); ?></td>
         <td><?php echo htmlspecialchars($data['kelas']); ?></td>
         <td>
-            <a href="edit.php?nim=<?php echo urlencode($data['nim']); ?>">Edit</a> |
+            <a href="../Alvino/edit.php?nim=<?php echo urlencode($data['nim']); ?>">Edit</a> |
 
             <form method="POST" style="display:inline;"
                   onsubmit="return confirm('Yakin ingin menghapus data?');">

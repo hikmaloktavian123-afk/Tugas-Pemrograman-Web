@@ -4,12 +4,12 @@ require '../Akmal/koneksi.php';
 
 // Halaman edit hanya boleh diakses admin.
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header("Location: login.php");
+    header("Location: ../Ezar/login.php");
     exit;
 }
 
 if (!isset($_GET['nim'])) {
-    header("Location: admin.php");
+    header("Location: ../Ezar/admin.php");
     exit;
 }
 
@@ -23,7 +23,7 @@ $hasil = mysqli_stmt_get_result($stmt);
 $data = mysqli_fetch_assoc($hasil);
 
 if (!$data) {
-    header("Location: admin.php");
+    header("Location: ../Ezar/admin.php");
     exit;
 }
 
@@ -41,7 +41,7 @@ if (isset($_POST['update'])) {
     mysqli_stmt_bind_param($stmt, "sissss", $nama, $id_prodi, $gender, $alamat, $kelas, $nim);
     mysqli_stmt_execute($stmt);
 
-    header("Location: admin.php");
+    header("Location: ../Ezar/admin.php");
     exit;
 }
 
@@ -99,7 +99,7 @@ $prodi = mysqli_query($conn, "SELECT * FROM program_studi");
     <br><br>
 
     <button type="submit" name="update">Update</button>
-    <a href="admin.php">Kembali</a>
+    <a href="../Ezar/admin.php">Kembali</a>
 </form>
 
 </body>
