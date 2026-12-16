@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'koneksi.php';
+require '../Akmal/koneksi.php';
 
 // Hanya user yang sudah login yang boleh membuka halaman ini.
 if (!isset($_SESSION['role']) || $_SESSION['role'] != 'user') {

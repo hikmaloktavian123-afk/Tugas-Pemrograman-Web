@@ -1,6 +1,6 @@
 <?php
 session_start();
-require './Akmal/koneksi.php';
+require '../Akmal/koneksi.php';
 
 if (isset($_SESSION['role'])) {
     if ($_SESSION['role'] == 'admin') {
