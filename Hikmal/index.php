@@ -2,82 +2,80 @@
 <?php
 $conn = mysqli_connect("localhost", "root", "", "mahasiswa");
 
-// Hapus data
-if (isset($_POST['hapus'])) {
+// Simpan data
+if (isset($_POST['simpan'])) {
+    $nama = strtoupper($_POST['nama']);
     $nim = $_POST['nim'];
+    $id_prodi = $_POST['id_prodi'];
+    $gender = $_POST['gender'];
+    $alamat = $_POST['alamat'];
+    $kelas = $_POST['kelas'];
 
-    mysqli_query($conn, "DELETE FROM mahasiswa WHERE nim='$nim'");
+    mysqli_query($conn, "INSERT INTO mahasiswa
+        (nama, nim, id_prodi, gender, alamat, kelas)
+        VALUES
+        ('$nama', '$nim', '$id_prodi', '$gender', '$alamat', '$kelas')");
 
     header("Location: index.php");
     exit;
 }
 
-// Mengambil data mahasiswa dan program studi
-$query = mysqli_query($conn, "
-    SELECT mahasiswa.*, program_studi.nama_prodi
-    FROM mahasiswa
-    JOIN program_studi
-    ON mahasiswa.id_prodi = program_studi.id_prodi
-");
+// Mengambil daftar program studi
+$prodi = mysqli_query($conn, "SELECT * FROM program_studi");
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Data Mahasiswa</title>
+    <title>Input Data Mahasiswa</title>
 </head>
 <body>
 
-<h2>Data Mahasiswa</h2>
+<h2>Form Input Data Mahasiswa</h2>
 
-<a href="input.php">Tambah Data</a>
-<br><br>
+<form method="POST">
 
-<table border="1" cellpadding="8" cellspacing="0">
-    <tr>
-        <th>No</th>
-        <th>Nama</th>
-        <th>NIM</th>
-        <th>Prodi</th>
-        <th>Gender</th>
-        <th>Alamat</th>
-        <th>Kelas</th>
-        <th>Aksi</th>
-    </tr>
+    <label>Nama</label><br>
+    <input type="text" name="nama" required>
+    <br><br>
 
-    <?php
-    $no = 1;
+    <label>NIM</label><br>
+    <input type="text" name="nim" required>
+    <br><br>
 
-    while ($data = mysqli_fetch_assoc($query)) {
-    ?>
+    <label>Prodi</label><br>
+    <select name="id_prodi" required>
+        <option value="">-- Pilih Prodi --</option>
 
-    <tr>
-        <td><?php echo $no++; ?></td>
-        <td><?php echo $data['nama']; ?></td>
-        <td><?php echo $data['nim']; ?></td>
-        <td><?php echo $data['nama_prodi']; ?></td>
-        <td><?php echo $data['gender']; ?></td>
-        <td><?php echo $data['alamat']; ?></td>
-        <td><?php echo $data['kelas']; ?></td>
-        <td>
-            <a href="edit.php?nim=<?php echo $data['nim']; ?>">Edit</a>
+        <?php while ($p = mysqli_fetch_assoc($prodi)) { ?>
+            <option value="<?php echo $p['id_prodi']; ?>">
+                <?php echo $p['nama_prodi']; ?>
+            </option>
+        <?php } ?>
 
-            |
+    </select>
+    <br><br>
 
-            <form method="POST" style="display:inline;"
-                onsubmit="return confirm('Yakin ingin menghapus data?');">
+    <label>Gender</label><br>
+    <input type="radio" name="gender" value="Laki-laki" required>
+    Laki-laki
 
-                <input type="hidden" name="nim"
-                    value="<?php echo $data['nim']; ?>">
+    <input type="radio" name="gender" value="Perempuan">
+    Perempuan
+    <br><br>
 
-                <button type="submit" name="hapus">Hapus</button>
-            </form>
-        </td>
-    </tr>
+    <label>Alamat</label><br>
+    <textarea name="alamat" required></textarea>
+    <br><br>
 
-    <?php } ?>
+    <label>Kelas</label><br>
+    <input type="text" name="kelas" required>
+    <br><br>
 
-</table>
+    <button type="submit" name="simpan">Simpan</button>
+    <a href="index.php">Kembali</a>
+
+</form>
 
 </body>
 </html>
